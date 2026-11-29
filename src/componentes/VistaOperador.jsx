@@ -290,7 +290,7 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
                 horometro_inicial: parseFloat(hInicialNum),
                 horometro_final: parseFloat(hFinalNum),
                 combustible_litros: cargoCombustible ? (parseFloat(combustible) || 0) : 0,
-                firmado: true,
+                firmado: Boolean(urlFirmaS3),
                 url_firma: urlFirmaS3 // Guardamos la URL en la BD
             };
 
