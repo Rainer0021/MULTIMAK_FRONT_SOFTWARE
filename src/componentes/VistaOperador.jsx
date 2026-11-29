@@ -251,6 +251,13 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
         if (!declaracionSupervisor) {
             nuevosErrores.declaracion = 'Falta la conformidad del supervisor.';
         }
+        if (metodoCertificacion === 'digital' && !firmaDibujada) {
+            nuevosErrores.firma = 'Falta la firma del supervisor.';
+        }
+
+        if (metodoCertificacion === 'foto' && !archivoFoto) {
+            nuevosErrores.firma = 'Adjunta la foto del comprobante.';
+        }
 
         if (Object.keys(nuevosErrores).length > 0) {
             const { general, ...porCampo } = nuevosErrores;
@@ -263,10 +270,10 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
 
         try {
             let urlFirmaS3 = '';
-            
+
             if (metodoCertificacion === 'foto' && archivoFoto) {
                 urlFirmaS3 = await subirArchivoAS3(archivoFoto);
-            } 
+            }
             else if (metodoCertificacion === 'digital' && firmaDibujada && canvasRef.current) {
                 const blobFirma = await new Promise(resolve => canvasRef.current.toBlob(resolve, 'image/png'));
                 const archivoCanvas = new File([blobFirma], `firma_${Date.now()}.png`, { type: 'image/png' });
@@ -306,7 +313,7 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
             setCargando(false);
         }
     };
-    
+
     return (
         <div className={`op-view-container ${modoNoche ? 'dark-mode' : ''}`}>
             {/* ENCABEZADO SUPERIOR */}
@@ -316,7 +323,7 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
                     <h1 className="op-main-title">Registro de Turno y Horómetro</h1>
                     <p className="op-main-desc">Ingresa las horas trabajadas, carga de combustible y firma digital del supervisor en faena.</p>
                 </div>
-                
+
                 <div className="op-date-box">
                     <span className="op-date-label">Fecha actual</span>
                     <span className="op-date-val">{formatoFechaCL(fechaHoy)}</span>
@@ -327,7 +334,7 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
                 {/*FORMULARIO DIARIO */}
                 <div className="op-card">
                     <form onSubmit={handleSubmit} className="op-form" noValidate>
-                        
+
                         <div className="op-form-section">
                             <label className="op-label">Contrato</label>
                             <select
