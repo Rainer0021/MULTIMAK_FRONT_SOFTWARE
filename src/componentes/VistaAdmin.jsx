@@ -1478,7 +1478,6 @@ export default function VistaAdmin({ usuario, modoNoche }) {
             else if (isNaN(n)) msg = 'El monto debe ser un valor numérico.';
             else if (n < 0) msg = 'No se permiten valores negativos.';
             else if (n === 0) msg = 'El monto debe ser mayor a 0.';
-
             else if (!Number.isInteger(n)) msg = 'Ingresa el monto en pesos, sin decimales.';
         }
         if (nombre === 'id_maquina' && !valor) {

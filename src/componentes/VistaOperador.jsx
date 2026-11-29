@@ -233,7 +233,7 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
         if (!horometroFinal) {
             nuevosErrores.horometroFinal = 'Ingresa el horómetro final.';
         } else if (hFinalNum <= hInicialNum) {
-           nuevosErrores.horometroFinal = `Debe ser mayor al horómetro inicial (${hInicialNum}).`;
+            nuevosErrores.horometroFinal = `Debe ser mayor al horómetro inicial (${hInicialNum}).`;
         }
 
         if (cargoCombustible) {
@@ -251,7 +251,6 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
         if (!declaracionSupervisor) {
             nuevosErrores.declaracion = 'Falta la conformidad del supervisor.';
         }
-
         if (metodoCertificacion === 'digital' && !firmaDibujada) {
             nuevosErrores.firma = 'Falta la firma del supervisor.';
         }
@@ -271,10 +270,10 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
 
         try {
             let urlFirmaS3 = '';
-            
+
             if (metodoCertificacion === 'foto' && archivoFoto) {
                 urlFirmaS3 = await subirArchivoAS3(archivoFoto);
-            } 
+            }
             else if (metodoCertificacion === 'digital' && firmaDibujada && canvasRef.current) {
                 const blobFirma = await new Promise(resolve => canvasRef.current.toBlob(resolve, 'image/png'));
                 const archivoCanvas = new File([blobFirma], `firma_${Date.now()}.png`, { type: 'image/png' });
@@ -291,7 +290,7 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
                 horometro_inicial: parseFloat(hInicialNum),
                 horometro_final: parseFloat(hFinalNum),
                 combustible_litros: cargoCombustible ? (parseFloat(combustible) || 0) : 0,
-                firmado: true,
+                firmado: Boolean(urlFirmaS3),
                 url_firma: urlFirmaS3 // Guardamos la URL en la BD
             };
 
@@ -314,7 +313,6 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
             setCargando(false);
         }
     };
-    
     return (
         <div className={`op-view-container ${modoNoche ? 'dark-mode' : ''}`}>
             {/* ENCABEZADO SUPERIOR */}
@@ -324,7 +322,6 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
                     <h1 className="op-main-title">Registro de Turno y Horómetro</h1>
                     <p className="op-main-desc">Ingresa las horas trabajadas, carga de combustible y firma digital del supervisor en faena.</p>
                 </div>
-                
                 <div className="op-date-box">
                     <span className="op-date-label">Fecha actual</span>
                     <span className="op-date-val">{formatoFechaCL(fechaHoy)}</span>
@@ -335,7 +332,6 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
                 {/*FORMULARIO DIARIO */}
                 <div className="op-card">
                     <form onSubmit={handleSubmit} className="op-form" noValidate>
-                        
                         <div className="op-form-section">
                             <label className="op-label">Contrato</label>
                             <select
