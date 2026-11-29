@@ -143,13 +143,13 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
             return;
         }
 
-        //if (finalNum <= hInicialNum) {
-        //    setErrores((prev) => ({
-        //        ...prev,
-        //        horometroFinal: `Debe ser mayor a ${hInicialNum} hrs.`
-        //    }));
-        //    return;
-        //}
+        if (finalNum <= hInicialNum) {
+            setErrores((prev) => ({
+                ...prev,
+                horometroFinal: `Debe ser mayor a ${hInicialNum} hrs.`
+            }));
+            return;
+        }
 
         const dif = finalNum - hInicialNum;
         if (dif > 24) {
@@ -230,11 +230,11 @@ export default function VistaOperador({ operador, usuario, modoNoche }) {
         }
         if (!idContrato) nuevosErrores.idContrato = 'Selecciona un contrato.';
         if (idContrato && !idMaquina) nuevosErrores.idMaquina = 'Selecciona una máquina.';
-        //if (!horometroFinal) {
-            //nuevosErrores.horometroFinal = 'Ingresa el horómetro final.';
-        //} else if (hFinalNum <= hInicialNum) {
-           // nuevosErrores.horometroFinal = `Debe ser mayor al horómetro inicial (${hInicialNum}).`;
-        //}
+        if (!horometroFinal) {
+            nuevosErrores.horometroFinal = 'Ingresa el horómetro final.';
+        } else if (hFinalNum <= hInicialNum) {
+           nuevosErrores.horometroFinal = `Debe ser mayor al horómetro inicial (${hInicialNum}).`;
+        }
 
         if (cargoCombustible) {
             const litros = parseFloat(combustible);
