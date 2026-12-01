@@ -3450,7 +3450,12 @@ export default function VistaAdmin({ usuario, modoNoche }) {
                                             <tr key={g.id_gasto}>
                                                 <td>{formatoFechaCL(g.fecha)}</td>
                                                 <td><span className="adm-tag">{g.categoria_gasto}</span></td>
-                                                <td><span className="adm-code-tag">{g.numero_comprobante || 'S/N'}</span></td>
+                                                <td>
+                                                    <span
+                                                        className="adm-code-tag"
+                                                        dangerouslySetInnerHTML={{ __html: g.numero_comprobante || 'S/N' }}
+                                                    />
+                                                </td>
                                                 <td>
                                                     {urlComp ? (
                                                         <button
